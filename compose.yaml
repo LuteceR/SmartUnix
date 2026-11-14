@@ -1,0 +1,21 @@
+services:
+  llm-unix:
+    image: llm-unix:latest
+    # healthcheck:
+    #   test: ["CMD", "executable", "arg"]
+    #   interval: 1m30s
+    #   timeout: 30s
+    #   retries: 3
+    #   start_period: 30s
+    container_name: llm-unix
+    ports:
+      - "8000:8000"
+  
+  mcp-unix:
+    image: mcp-unix:latest
+    container_name: mcp-unix
+    ports:
+      - "8001:8001"
+    depends_on:
+      llm-unix:
+        condition: service_healthy
