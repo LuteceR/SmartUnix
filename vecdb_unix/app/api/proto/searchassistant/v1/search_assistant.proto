@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package searchassistant.v1;
+
+option go_package = "github.com/LuteceR/SmartUnix/vecdb_unix/app/pb/searchassistant/v1;searchassistantv1";
+
+message Book {
+    string format = 1;
+    string name = 1;
+}
