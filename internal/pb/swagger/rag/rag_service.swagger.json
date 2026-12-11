@@ -1,0 +1,189 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "rag/rag_service.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "SearchAssistantService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/add": {
+      "post": {
+        "operationId": "SearchAssistantService_add",
+        "responses": {
+          "200": {
+            "description": "A successful response.(streaming responses)",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "$ref": "#/definitions/v1AddResponse"
+                },
+                "error": {
+                  "$ref": "#/definitions/rpcStatus"
+                }
+              },
+              "title": "Stream result of v1AddResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " (streaming inputs)",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1AddRequest"
+            }
+          }
+        ],
+        "tags": [
+          "SearchAssistantService"
+        ]
+      }
+    },
+    "/query": {
+      "post": {
+        "operationId": "SearchAssistantService_query",
+        "responses": {
+          "200": {
+            "description": "A successful response.(streaming responses)",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "$ref": "#/definitions/v1QueryResponse"
+                },
+                "error": {
+                  "$ref": "#/definitions/rpcStatus"
+                }
+              },
+              "title": "Stream result of v1QueryResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1QueryRequest"
+            }
+          }
+        ],
+        "tags": [
+          "SearchAssistantService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "v1AddRequest": {
+      "type": "object",
+      "properties": {
+        "books": {
+          "$ref": "#/definitions/v1Book"
+        }
+      }
+    },
+    "v1AddResponse": {
+      "type": "object",
+      "properties": {
+        "booksLoaded": {
+          "type": "string",
+          "format": "uint64"
+        }
+      }
+    },
+    "v1Book": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "subject": {
+          "$ref": "#/definitions/v1Subject"
+        },
+        "author": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "grade": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "v1QueryRequest": {
+      "type": "object"
+    },
+    "v1QueryResponse": {
+      "type": "object"
+    },
+    "v1Subject": {
+      "type": "string",
+      "enum": [
+        "SUBJECT_UNSPECIFIED",
+        "SUBJECT_MATHEMATICS",
+        "SUBJECT_RUSSIAN_LANGUAGE",
+        "SUBJECT_HISTORY",
+        "SUBJECT_SOCIAL_SCIENCE"
+      ],
+      "default": "SUBJECT_UNSPECIFIED"
+    }
+  }
+}

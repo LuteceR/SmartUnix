@@ -2,7 +2,6 @@ syntax = "proto3";
 
 package rag.rag_service.v1;
 
-import "api/models/book_models.proto";
 import "google/api/annotations.proto";
 import "models/book_models.proto";
 
@@ -11,14 +10,14 @@ option go_package = "github.com/LuteceR/SmartUnix/internal/pb/rag";
 service SearchAssistantService {
   rpc add(stream AddRequest) returns (stream AddResponse) {
     option (google.api.http) = {
-      post: "/add/"
+      post: "/add"
       body: "*"
     };
   }
 
   rpc query(QueryRequest) returns (stream QueryResponse) {
     option (google.api.http) = {
-      post: "/query/"
+      post: "/query"
       body: "*"
     };
   }
