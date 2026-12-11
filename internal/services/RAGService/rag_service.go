@@ -18,9 +18,10 @@ type LlamaServerConfig struct {
 type RAGService struct {
 	LlamaClient    openai.Client
 	embeddingModel *genai.EmbeddingModel
+	Storage        VectorStore
 }
 
-func NewRagService(cfg *config.Config) *RAGService {
+func NewRagService(cfg *config.Config, storage VectorStore) *RAGService {
 	ctx := context.Background()
 	baseUrl := fmt.Sprintf("http://%s:%d/v1",
 		cfg.LlamaServer.Host,
@@ -38,5 +39,6 @@ func NewRagService(cfg *config.Config) *RAGService {
 	return &RAGService{
 		openaiClient,
 		embModel,
+		storage,
 	}
 }
