@@ -1,0 +1,22 @@
+syntax = "proto3";
+package uploadassistant.v1;
+
+// import "google/api/annotations.proto";
+
+import "models/books.proto";
+
+option go_package = "github.com/LuteceR/SmartUnix/vecdb_unix/app/api/proto/uploadassistant/v1;uploadassistantv1";
+
+service UploadAssistantService {
+  // Upload files to server. Client-side streaming RPC
+  rpc Upload(UploadRequest) returns (stream UploadResponse);
+}
+
+message UploadRequest {
+  string name = 1;
+  bytes content = 2;
+}
+
+message UploadResponse {
+  string status = 1;
+}
