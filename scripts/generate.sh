@@ -1,3 +1,7 @@
+!!!
+THIS FILE WAS NOT UPDATED FOR A LOOONG WHILEE!!!!
+DONT RUN IT
+!!!
 
 #!/usr/bin/env bash
 

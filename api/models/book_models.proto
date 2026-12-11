@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package models.book_models.v1;
 
-option go_package = "github.com/LuteceR/SmartUnix/vecdb_unix/internal/pb/models;models";
+option go_package = "github.com/LuteceR/SmartUnix/internal/pb/models;models";
 
 message Book {
   string title = 1;

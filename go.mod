@@ -1,4 +1,4 @@
-module github.com/LuteceR/SmartUnix/vecdb_unix
+module github.com/LuteceR/SmartUnix
 
 go 1.27.4
 

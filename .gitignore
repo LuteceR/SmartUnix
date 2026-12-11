@@ -1,13 +1,1 @@
-doc_parsing_unix/.venv
-doc_parsing_unix/__pycache__
-doc_parsing_unix/.env
-
-llm_unix/models
-
-mcp_unix/.venv
-mcp_unix/.ruff_cache
-mcp_unix/client/__pycache__
-mcp_unix/host/__pycache__
-mcp_unix/server/__pycache__
-mcp_unix/src/__pycache__
-mcp_unix/src/mcp_unix/__pycache__
+.env

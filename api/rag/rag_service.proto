@@ -6,7 +6,7 @@ import "api/models/book_models.proto";
 import "google/api/annotations.proto";
 import "models/book_models.proto";
 
-option go_package = "github.com/LuteceR/SmartUnix/vecdb_unix/internal/pb/rag";
+option go_package = "github.com/LuteceR/SmartUnix/internal/pb/rag";
 
 service SearchAssistantService {
   rpc add(stream AddRequest) returns (stream AddResponse) {

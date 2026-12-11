@@ -1,21 +1,98 @@
 services:
-  llm-unix:
-    image: llm-unix:latest
-    # healthcheck:
-    #   test: ["CMD", "executable", "arg"]
-    #   interval: 1m30s
-    #   timeout: 30s
-    #   retries: 3
-    #   start_period: 30s
-    container_name: llm-unix
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    restart: unless-stopped
     ports:
-      - "8000:8000"
-  
-  mcp-unix:
-    image: mcp-unix:latest
-    container_name: mcp-unix
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    networks:
+    - SmartUnix-net
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    restart: always
     ports:
-      - "8001:8001"
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+    - SmartUnix-net
+
+  kafka:
+    image: apache/kafka:latest
+    container_name: kafka
+    environment:
+      - CLUSTER_ID=5L6g3nShT-eMCtK--X86sw  # Фиксированный кластер ID
+      - KAFKA_NODE_ID=1
+      - KAFKA_PROCESS_ROLES=broker,controller
+      - KAFKA_LISTENERS=PLAINTEXT_HOST://:9092,PLAINTEXT_DOCKER://:9094,CONTROLLER://:9093
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT_HOST://localhost:9092,PLAINTEXT_DOCKER://kafka:9094
+      - KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,PLAINTEXT_DOCKER:PLAINTEXT
+      - KAFKA_CONTROLLER_QUORUM_VOTERS=1@kafka:9093
+      - KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT_DOCKER
+      - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
+      - KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0
+      - KAFKA_LOG_DIRS=/kafka/kraft-combined-logs
+    ports:
+      - "9092:9092"
+      - "9094:9094"
+    volumes:
+      - kafka_data:/kafka/kraft-combined-logs
+    networks:
+      - SmartUnix-net
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
     depends_on:
-      llm-unix:
-        condition: service_healthy
+      - kafka
+    ports:
+      - "8081:8080"
+    environment:
+      - KAFKA_CLUSTERS_0_BOOTSTRAP_SERVERS=kafka:9094
+      - KAFKA_CLUSTERS_0_NAME=kraft
+      - KAFKA_UI_AUTH_ENABLED=false
+    networks:
+      - SmartUnix-net
+
+  llama-server:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: llama-server
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - llama_cache:/root/.cache
+    command:
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8080"
+      - "--hf-repo"
+      - "ggml-org/gemma-3-1b-it-GGUF:Q4_K_M"
+      - "-c"
+      - "4096"
+    networks:
+      - SmartUnix-net
+
+
+volumes:
+  redis_data:
+  qdrant_data:
+  kafka_data:
+  llama_cache:
+
+networks:
+  SmartUnix-net:
+    name: SmartUnix-net
+    driver: bridge
