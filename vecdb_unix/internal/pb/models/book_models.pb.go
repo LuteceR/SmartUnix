@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.2
-// source: models/books.proto
+// source: models/book_models.proto
 
 package models
 
@@ -60,11 +60,11 @@ func (x Subject) String() string {
 }
 
 func (Subject) Descriptor() protoreflect.EnumDescriptor {
-	return file_models_books_proto_enumTypes[0].Descriptor()
+	return file_models_book_models_proto_enumTypes[0].Descriptor()
 }
 
 func (Subject) Type() protoreflect.EnumType {
-	return &file_models_books_proto_enumTypes[0]
+	return &file_models_book_models_proto_enumTypes[0]
 }
 
 func (x Subject) Number() protoreflect.EnumNumber {
@@ -73,13 +73,13 @@ func (x Subject) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Subject.Descriptor instead.
 func (Subject) EnumDescriptor() ([]byte, []int) {
-	return file_models_books_proto_rawDescGZIP(), []int{0}
+	return file_models_book_models_proto_rawDescGZIP(), []int{0}
 }
 
 type Book struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Title         string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
-	Subject       Subject                `protobuf:"varint,2,opt,name=subject,proto3,enum=vecdb_unix.models.Subject" json:"subject,omitempty"`
+	Subject       Subject                `protobuf:"varint,2,opt,name=subject,proto3,enum=models.book_models.v1.Subject" json:"subject,omitempty"`
 	Author        string                 `protobuf:"bytes,3,opt,name=author,proto3" json:"author,omitempty"`
 	Year          int32                  `protobuf:"varint,4,opt,name=year,proto3" json:"year,omitempty"`
 	Grade         int32                  `protobuf:"varint,5,opt,name=grade,proto3" json:"grade,omitempty"`
@@ -89,7 +89,7 @@ type Book struct {
 
 func (x *Book) Reset() {
 	*x = Book{}
-	mi := &file_models_books_proto_msgTypes[0]
+	mi := &file_models_book_models_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -101,7 +101,7 @@ func (x *Book) String() string {
 func (*Book) ProtoMessage() {}
 
 func (x *Book) ProtoReflect() protoreflect.Message {
-	mi := &file_models_books_proto_msgTypes[0]
+	mi := &file_models_book_models_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -114,7 +114,7 @@ func (x *Book) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Book.ProtoReflect.Descriptor instead.
 func (*Book) Descriptor() ([]byte, []int) {
-	return file_models_books_proto_rawDescGZIP(), []int{0}
+	return file_models_book_models_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Book) GetTitle() string {
@@ -152,14 +152,14 @@ func (x *Book) GetGrade() int32 {
 	return 0
 }
 
-var File_models_books_proto protoreflect.FileDescriptor
+var File_models_book_models_proto protoreflect.FileDescriptor
 
-const file_models_books_proto_rawDesc = "" +
+const file_models_book_models_proto_rawDesc = "" +
 	"\n" +
-	"\x12models/books.proto\x12\x11vecdb_unix.models\"\x94\x01\n" +
+	"\x18models/book_models.proto\x12\x15models.book_models.v1\"\x98\x01\n" +
 	"\x04Book\x12\x14\n" +
-	"\x05title\x18\x01 \x01(\tR\x05title\x124\n" +
-	"\asubject\x18\x02 \x01(\x0e2\x1a.vecdb_unix.models.SubjectR\asubject\x12\x16\n" +
+	"\x05title\x18\x01 \x01(\tR\x05title\x128\n" +
+	"\asubject\x18\x02 \x01(\x0e2\x1e.models.book_models.v1.SubjectR\asubject\x12\x16\n" +
 	"\x06author\x18\x03 \x01(\tR\x06author\x12\x12\n" +
 	"\x04year\x18\x04 \x01(\x05R\x04year\x12\x14\n" +
 	"\x05grade\x18\x05 \x01(\x05R\x05grade*\x8a\x01\n" +
@@ -168,28 +168,28 @@ const file_models_books_proto_rawDesc = "" +
 	"\x13SUBJECT_MATHEMATICS\x10\x01\x12\x1c\n" +
 	"\x18SUBJECT_RUSSIAN_LANGUAGE\x10\x02\x12\x13\n" +
 	"\x0fSUBJECT_HISTORY\x10\x03\x12\x1a\n" +
-	"\x16SUBJECT_SOCIAL_SCIENCE\x10\x04BGZEgithub.com/LuteceR/SmartUnix/vecdb_unix/app/internal/pb/models;modelsb\x06proto3"
+	"\x16SUBJECT_SOCIAL_SCIENCE\x10\x04BCZAgithub.com/LuteceR/SmartUnix/vecdb_unix/internal/pb/models;modelsb\x06proto3"
 
 var (
-	file_models_books_proto_rawDescOnce sync.Once
-	file_models_books_proto_rawDescData []byte
+	file_models_book_models_proto_rawDescOnce sync.Once
+	file_models_book_models_proto_rawDescData []byte
 )
 
-func file_models_books_proto_rawDescGZIP() []byte {
-	file_models_books_proto_rawDescOnce.Do(func() {
-		file_models_books_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_models_books_proto_rawDesc), len(file_models_books_proto_rawDesc)))
+func file_models_book_models_proto_rawDescGZIP() []byte {
+	file_models_book_models_proto_rawDescOnce.Do(func() {
+		file_models_book_models_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_models_book_models_proto_rawDesc), len(file_models_book_models_proto_rawDesc)))
 	})
-	return file_models_books_proto_rawDescData
+	return file_models_book_models_proto_rawDescData
 }
 
-var file_models_books_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_models_books_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_models_books_proto_goTypes = []any{
-	(Subject)(0), // 0: vecdb_unix.models.Subject
-	(*Book)(nil), // 1: vecdb_unix.models.Book
+var file_models_book_models_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_models_book_models_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_models_book_models_proto_goTypes = []any{
+	(Subject)(0), // 0: models.book_models.v1.Subject
+	(*Book)(nil), // 1: models.book_models.v1.Book
 }
-var file_models_books_proto_depIdxs = []int32{
-	0, // 0: vecdb_unix.models.Book.subject:type_name -> vecdb_unix.models.Subject
+var file_models_book_models_proto_depIdxs = []int32{
+	0, // 0: models.book_models.v1.Book.subject:type_name -> models.book_models.v1.Subject
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -197,27 +197,27 @@ var file_models_books_proto_depIdxs = []int32{
 	0, // [0:1] is the sub-list for field type_name
 }
 
-func init() { file_models_books_proto_init() }
-func file_models_books_proto_init() {
-	if File_models_books_proto != nil {
+func init() { file_models_book_models_proto_init() }
+func file_models_book_models_proto_init() {
+	if File_models_book_models_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_models_books_proto_rawDesc), len(file_models_books_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_models_book_models_proto_rawDesc), len(file_models_book_models_proto_rawDesc)),
 			NumEnums:      1,
 			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_models_books_proto_goTypes,
-		DependencyIndexes: file_models_books_proto_depIdxs,
-		EnumInfos:         file_models_books_proto_enumTypes,
-		MessageInfos:      file_models_books_proto_msgTypes,
+		GoTypes:           file_models_book_models_proto_goTypes,
+		DependencyIndexes: file_models_book_models_proto_depIdxs,
+		EnumInfos:         file_models_book_models_proto_enumTypes,
+		MessageInfos:      file_models_book_models_proto_msgTypes,
 	}.Build()
-	File_models_books_proto = out.File
-	file_models_books_proto_goTypes = nil
-	file_models_books_proto_depIdxs = nil
+	File_models_book_models_proto = out.File
+	file_models_book_models_proto_goTypes = nil
+	file_models_book_models_proto_depIdxs = nil
 }

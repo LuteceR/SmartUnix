@@ -1,7 +1,7 @@
 package UploadAssistantService
 
 import (
-	"app/internal/pb/models/books.pb.go"
+	"github.com/LuteceR/SmartUnix/vecdb_unix/internal/pb/models/book_models.pb.go"
 )
 
 type UploadAssistantService struct {

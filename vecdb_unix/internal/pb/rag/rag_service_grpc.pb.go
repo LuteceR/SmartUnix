@@ -2,9 +2,9 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             v7.36.2
-// source: searchassistant/v1/search_assistant.proto
+// source: rag/rag_service.proto
 
-package searchassistantv1
+package rag
 
 import (
 	context "context"
@@ -19,14 +19,16 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SearchAssistantService_Search_FullMethodName = "/searchassistant.v1.SearchAssistantService/Search"
+	SearchAssistantService_Add_FullMethodName   = "/rag.rag_service.v1.SearchAssistantService/add"
+	SearchAssistantService_Query_FullMethodName = "/rag.rag_service.v1.SearchAssistantService/query"
 )
 
 // SearchAssistantServiceClient is the client API for SearchAssistantService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SearchAssistantServiceClient interface {
-	Search(ctx context.Context, in *SearchRequest, opts ...grpc.CallOption) (*SearchResponse, error)
+	Add(ctx context.Context, in *AddRequest, opts ...grpc.CallOption) (*AddResponse, error)
+	Query(ctx context.Context, in *QueryRequest, opts ...grpc.CallOption) (*QueryResponse, error)
 }
 
 type searchAssistantServiceClient struct {
@@ -37,10 +39,20 @@ func NewSearchAssistantServiceClient(cc grpc.ClientConnInterface) SearchAssistan
 	return &searchAssistantServiceClient{cc}
 }
 
-func (c *searchAssistantServiceClient) Search(ctx context.Context, in *SearchRequest, opts ...grpc.CallOption) (*SearchResponse, error) {
+func (c *searchAssistantServiceClient) Add(ctx context.Context, in *AddRequest, opts ...grpc.CallOption) (*AddResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SearchResponse)
-	err := c.cc.Invoke(ctx, SearchAssistantService_Search_FullMethodName, in, out, cOpts...)
+	out := new(AddResponse)
+	err := c.cc.Invoke(ctx, SearchAssistantService_Add_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *searchAssistantServiceClient) Query(ctx context.Context, in *QueryRequest, opts ...grpc.CallOption) (*QueryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(QueryResponse)
+	err := c.cc.Invoke(ctx, SearchAssistantService_Query_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -51,7 +63,8 @@ func (c *searchAssistantServiceClient) Search(ctx context.Context, in *SearchReq
 // All implementations must embed UnimplementedSearchAssistantServiceServer
 // for forward compatibility.
 type SearchAssistantServiceServer interface {
-	Search(context.Context, *SearchRequest) (*SearchResponse, error)
+	Add(context.Context, *AddRequest) (*AddResponse, error)
+	Query(context.Context, *QueryRequest) (*QueryResponse, error)
 	mustEmbedUnimplementedSearchAssistantServiceServer()
 }
 
@@ -62,8 +75,11 @@ type SearchAssistantServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSearchAssistantServiceServer struct{}
 
-func (UnimplementedSearchAssistantServiceServer) Search(context.Context, *SearchRequest) (*SearchResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method Search not implemented")
+func (UnimplementedSearchAssistantServiceServer) Add(context.Context, *AddRequest) (*AddResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Add not implemented")
+}
+func (UnimplementedSearchAssistantServiceServer) Query(context.Context, *QueryRequest) (*QueryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Query not implemented")
 }
 func (UnimplementedSearchAssistantServiceServer) mustEmbedUnimplementedSearchAssistantServiceServer() {
 }
@@ -87,20 +103,38 @@ func RegisterSearchAssistantServiceServer(s grpc.ServiceRegistrar, srv SearchAss
 	s.RegisterService(&SearchAssistantService_ServiceDesc, srv)
 }
 
-func _SearchAssistantService_Search_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SearchRequest)
+func _SearchAssistantService_Add_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SearchAssistantServiceServer).Search(ctx, in)
+		return srv.(SearchAssistantServiceServer).Add(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SearchAssistantService_Search_FullMethodName,
+		FullMethod: SearchAssistantService_Add_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SearchAssistantServiceServer).Search(ctx, req.(*SearchRequest))
+		return srv.(SearchAssistantServiceServer).Add(ctx, req.(*AddRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SearchAssistantService_Query_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SearchAssistantServiceServer).Query(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SearchAssistantService_Query_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SearchAssistantServiceServer).Query(ctx, req.(*QueryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -109,14 +143,18 @@ func _SearchAssistantService_Search_Handler(srv interface{}, ctx context.Context
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var SearchAssistantService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "searchassistant.v1.SearchAssistantService",
+	ServiceName: "rag.rag_service.v1.SearchAssistantService",
 	HandlerType: (*SearchAssistantServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "Search",
-			Handler:    _SearchAssistantService_Search_Handler,
+			MethodName: "add",
+			Handler:    _SearchAssistantService_Add_Handler,
+		},
+		{
+			MethodName: "query",
+			Handler:    _SearchAssistantService_Query_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "searchassistant/v1/search_assistant.proto",
+	Metadata: "rag/rag_service.proto",
 }

@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package rag.rag_service.v1;
+
+import "api/models/book_models.proto";
+import "google/api/annotations.proto";
+import "models/book_models.proto";
+
+option go_package = "github.com/LuteceR/SmartUnix/vecdb_unix/internal/pb/rag";
+
+service SearchAssistantService {
+  rpc add(stream AddRequest) returns (stream AddResponse) {
+    option (google.api.http) = {
+      post: "/add/"
+      body: "*"
+    };
+  }
+
+  rpc query(QueryRequest) returns (stream QueryResponse) {
+    option (google.api.http) = {
+      post: "/query/"
+      body: "*"
+    };
+  }
+}
+
+message AddRequest {
+  models.book_models.v1.Book books = 1;
+}
+
+message AddResponse {
+  uint64 books_loaded = 1;
+}
+
+message QueryRequest {}
+
+message QueryResponse {}
