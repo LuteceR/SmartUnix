@@ -1,15 +1,19 @@
 LlamaServer:
   host: "localhost"
   port: 8080
+  model: "gemma-3-1b-it-GGUF"
 
 Qdrant:
+  collection: "SmartUnix"
   host: "localhost"
   portHTTP: 6333
   portgRPC: 6334
+  vector_size: 768
 
 kafka:
   host: "localhost"
   port: 9092
+  book_upsert_topic_name: "book_upsert"
 
 redis:
   host: "localhost"

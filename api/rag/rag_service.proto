@@ -8,14 +8,14 @@ import "models/book_models.proto";
 option go_package = "github.com/LuteceR/SmartUnix/internal/pb/rag";
 
 service RAGAssistanService {
-  rpc add(stream AddRequest) returns (stream AddResponse) {
+  rpc Add(stream AddRequest) returns (AddResponse) {
     option (google.api.http) = {
       post: "/add"
       body: "*"
     };
   }
 
-  rpc query(QueryRequest) returns (stream QueryResponse) {
+  rpc Query(QueryRequest) returns (stream QueryResponse) {
     option (google.api.http) = {
       post: "/query"
       body: "*"
@@ -37,6 +37,10 @@ message AddResponse {
   string message = 4;
 }
 
-message QueryRequest {}
+message QueryRequest {
+  string question = 1;
+}
 
-message QueryResponse {}
+message QueryResponse {
+  string answer = 1;
+}

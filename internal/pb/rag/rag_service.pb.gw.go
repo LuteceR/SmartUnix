@@ -37,7 +37,7 @@ var (
 	_ = metadata.Join
 )
 
-func request_RAGAssistanService_Add_0(ctx context.Context, marshaler runtime.Marshaler, client RAGAssistanServiceClient, req *http.Request, pathParams map[string]string) (RAGAssistanService_AddClient, runtime.ServerMetadata, error) {
+func request_RAGAssistanService_Add_0(ctx context.Context, marshaler runtime.Marshaler, client RAGAssistanServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
 	var metadata runtime.ServerMetadata
 	stream, err := client.Add(ctx)
 	if err != nil {
@@ -45,39 +45,37 @@ func request_RAGAssistanService_Add_0(ctx context.Context, marshaler runtime.Mar
 		return nil, metadata, err
 	}
 	dec := marshaler.NewDecoder(req.Body)
-	handleSend := func() error {
+	for {
 		var protoReq AddRequest
-		err := dec.Decode(&protoReq)
+		err = dec.Decode(&protoReq)
 		if errors.Is(err, io.EOF) {
-			return err
+			break
 		}
 		if err != nil {
 			grpclog.Errorf("Failed to decode request: %v", err)
-			return status.Errorf(codes.InvalidArgument, "Failed to decode request: %v", err)
+			return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 		}
-		if err := stream.Send(&protoReq); err != nil {
-			grpclog.Errorf("Failed to send request: %v", err)
-			return err
-		}
-		return nil
-	}
-	go func() {
-		for {
-			if err := handleSend(); err != nil {
+		if err = stream.Send(&protoReq); err != nil {
+			if errors.Is(err, io.EOF) {
 				break
 			}
+			grpclog.Errorf("Failed to send request: %v", err)
+			return nil, metadata, err
 		}
-		if err := stream.CloseSend(); err != nil {
-			grpclog.Errorf("Failed to terminate client stream: %v", err)
-		}
-	}()
+	}
+	if err := stream.CloseSend(); err != nil {
+		grpclog.Errorf("Failed to terminate client stream: %v", err)
+		return nil, metadata, err
+	}
 	header, err := stream.Header()
 	if err != nil {
 		grpclog.Errorf("Failed to get header from client: %v", err)
 		return nil, metadata, err
 	}
 	metadata.HeaderMD = header
-	return stream, metadata, nil
+	msg, err := stream.CloseAndRecv()
+	metadata.TrailerMD = stream.Trailer()
+	return msg, metadata, err
 }
 
 func request_RAGAssistanService_Query_0(ctx context.Context, marshaler runtime.Marshaler, client RAGAssistanServiceClient, req *http.Request, pathParams map[string]string) (RAGAssistanService_QueryClient, runtime.ServerMetadata, error) {
@@ -183,7 +181,7 @@ func RegisterRAGAssistanServiceHandlerClient(ctx context.Context, mux *runtime.S
 			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
 			return
 		}
-		forward_RAGAssistanService_Add_0(annotatedContext, mux, outboundMarshaler, w, req, func() (proto.Message, error) { return resp.Recv() }, mux.GetForwardResponseOptions()...)
+		forward_RAGAssistanService_Add_0(annotatedContext, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 	})
 	mux.Handle(http.MethodPost, pattern_RAGAssistanService_Query_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
@@ -211,6 +209,6 @@ var (
 )
 
 var (
-	forward_RAGAssistanService_Add_0   = runtime.ForwardResponseStream
+	forward_RAGAssistanService_Add_0   = runtime.ForwardResponseMessage
 	forward_RAGAssistanService_Query_0 = runtime.ForwardResponseStream
 )

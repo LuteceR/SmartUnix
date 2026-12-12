@@ -175,6 +175,7 @@ func (x *AddResponse) GetMessage() string {
 
 type QueryRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Question      string                 `protobuf:"bytes,1,opt,name=question,proto3" json:"question,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -209,8 +210,16 @@ func (*QueryRequest) Descriptor() ([]byte, []int) {
 	return file_rag_rag_service_proto_rawDescGZIP(), []int{2}
 }
 
+func (x *QueryRequest) GetQuestion() string {
+	if x != nil {
+		return x.Question
+	}
+	return ""
+}
+
 type QueryResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Answer        string                 `protobuf:"bytes,1,opt,name=answer,proto3" json:"answer,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -245,6 +254,13 @@ func (*QueryResponse) Descriptor() ([]byte, []int) {
 	return file_rag_rag_service_proto_rawDescGZIP(), []int{3}
 }
 
+func (x *QueryResponse) GetAnswer() string {
+	if x != nil {
+		return x.Answer
+	}
+	return ""
+}
+
 var File_rag_rag_service_proto protoreflect.FileDescriptor
 
 const file_rag_rag_service_proto_rawDesc = "" +
@@ -260,12 +276,14 @@ const file_rag_rag_service_proto_rawDesc = "" +
 	"documentId\x12)\n" +
 	"\x10chunks_processed\x18\x02 \x01(\x04R\x0fchunksProcessed\x12\x1c\n" +
 	"\tcompleted\x18\x03 \x01(\bR\tcompleted\x12\x18\n" +
-	"\amessage\x18\x04 \x01(\tR\amessage\"\x0e\n" +
-	"\fQueryRequest\"\x0f\n" +
-	"\rQueryResponse2\xd4\x01\n" +
-	"\x12RAGAssistanService\x12[\n" +
-	"\x03add\x12\x1e.rag.rag_service.v1.AddRequest\x1a\x1f.rag.rag_service.v1.AddResponse\"\x0f\x82\xd3\xe4\x93\x02\t:\x01*\"\x04/add(\x010\x01\x12a\n" +
-	"\x05query\x12 .rag.rag_service.v1.QueryRequest\x1a!.rag.rag_service.v1.QueryResponse\"\x11\x82\xd3\xe4\x93\x02\v:\x01*\"\x06/query0\x01B.Z,github.com/LuteceR/SmartUnix/internal/pb/ragb\x06proto3"
+	"\amessage\x18\x04 \x01(\tR\amessage\"*\n" +
+	"\fQueryRequest\x12\x1a\n" +
+	"\bquestion\x18\x01 \x01(\tR\bquestion\"'\n" +
+	"\rQueryResponse\x12\x16\n" +
+	"\x06answer\x18\x01 \x01(\tR\x06answer2\xd2\x01\n" +
+	"\x12RAGAssistanService\x12Y\n" +
+	"\x03Add\x12\x1e.rag.rag_service.v1.AddRequest\x1a\x1f.rag.rag_service.v1.AddResponse\"\x0f\x82\xd3\xe4\x93\x02\t:\x01*\"\x04/add(\x01\x12a\n" +
+	"\x05Query\x12 .rag.rag_service.v1.QueryRequest\x1a!.rag.rag_service.v1.QueryResponse\"\x11\x82\xd3\xe4\x93\x02\v:\x01*\"\x06/query0\x01B.Z,github.com/LuteceR/SmartUnix/internal/pb/ragb\x06proto3"
 
 var (
 	file_rag_rag_service_proto_rawDescOnce sync.Once
@@ -289,10 +307,10 @@ var file_rag_rag_service_proto_goTypes = []any{
 }
 var file_rag_rag_service_proto_depIdxs = []int32{
 	4, // 0: rag.rag_service.v1.AddRequest.metadata:type_name -> models.book_models.v1.BookMetadata
-	0, // 1: rag.rag_service.v1.RAGAssistanService.add:input_type -> rag.rag_service.v1.AddRequest
-	2, // 2: rag.rag_service.v1.RAGAssistanService.query:input_type -> rag.rag_service.v1.QueryRequest
-	1, // 3: rag.rag_service.v1.RAGAssistanService.add:output_type -> rag.rag_service.v1.AddResponse
-	3, // 4: rag.rag_service.v1.RAGAssistanService.query:output_type -> rag.rag_service.v1.QueryResponse
+	0, // 1: rag.rag_service.v1.RAGAssistanService.Add:input_type -> rag.rag_service.v1.AddRequest
+	2, // 2: rag.rag_service.v1.RAGAssistanService.Query:input_type -> rag.rag_service.v1.QueryRequest
+	1, // 3: rag.rag_service.v1.RAGAssistanService.Add:output_type -> rag.rag_service.v1.AddResponse
+	3, // 4: rag.rag_service.v1.RAGAssistanService.Query:output_type -> rag.rag_service.v1.QueryResponse
 	3, // [3:5] is the sub-list for method output_type
 	1, // [1:3] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

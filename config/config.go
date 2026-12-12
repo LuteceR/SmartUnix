@@ -17,19 +17,23 @@ type Config struct {
 }
 
 type LlamaServerConfig struct {
-	Host string `yaml:"host"`
-	Port int    `yaml:"port"`
+	Host  string `yaml:"host"`
+	Port  int    `yaml:"port"`
+	Model string `yaml:"model"`
 }
 
 type QdrantConfig struct {
-	Host     string `yaml:"host"`
-	PortHTTP int    `yaml:"portHTTP"`
-	PortgRPC int    `yaml:"portgRPC"`
+	Collection string `yaml:"collection"`
+	Host       string `yaml:"host"`
+	PortHTTP   int    `yaml:"portHTTP"`
+	PortgRPC   int    `yaml:"portgRPC"`
+	VectorSize int    `yaml:"vector_size"`
 }
 
 type KafkaConfig struct {
-	Host string `yaml:"host"`
-	Port int    `yaml:"port"`
+	Host                string `yaml:"host"`
+	Port                int    `yaml:"port"`
+	BookUpsertTopicName string `yaml:"book_upsert_topic_name"`
 }
 
 type RedisConfig struct {

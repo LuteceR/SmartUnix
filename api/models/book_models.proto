@@ -5,11 +5,13 @@ package models.book_models.v1;
 option go_package = "github.com/LuteceR/SmartUnix/internal/pb/models;models";
 
 message Book {
-  string title = 1;
-  Subject subject = 2;
-  string author = 3;
-  int32 year = 4;
-  int32 grade = 5;
+  string document_id = 1;
+  string pdf_path = 2;
+  string title = 3;
+  Subject subject = 4;
+  string author = 5;
+  int32 year = 6;
+  int32 grade = 7;
 }
 
 message BookMetadata {

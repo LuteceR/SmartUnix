@@ -17,7 +17,7 @@ type LlamaServerConfig struct {
 
 type RAGService struct {
 	LlamaClient    openai.Client
-	embeddingModel *genai.EmbeddingModel
+	EmbeddingModel *genai.EmbeddingModel
 	Storage        VectorStore
 }
 
@@ -32,8 +32,7 @@ func NewRagService(cfg *config.Config, storage VectorStore) *RAGService {
 	)
 	genaiClient, err := genai.NewClient(ctx, googleOption.WithAPIKey(cfg.GoogleAPIKey))
 	if err != nil {
-		log.Panic("Error at initialization of RAG Service, %v", err)
-		panic(err)
+		log.Panicf("Error at initialization of RAG Service, %v", err)
 	}
 	embModel := genaiClient.EmbeddingModel(cfg.EmbeddingModel)
 	return &RAGService{

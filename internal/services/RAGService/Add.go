@@ -115,7 +115,7 @@ func (rag *RAGService) Add(ctx context.Context, id string, content string, chunk
 		return errors.Wrap(err, "Error occures while trying to chunk text")
 	}
 	for _, chunk := range chunks {
-		result, err := rag.embeddingModel.EmbedContent(
+		result, err := rag.EmbeddingModel.EmbedContent(
 			ctx,
 			genai.Text(chunk.Text),
 		)

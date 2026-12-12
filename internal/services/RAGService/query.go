@@ -4,4 +4,5 @@ import (
 	"context"
 )
 
-func () 
+func (rag *RAGService) Query(ctx context.Context) {
+}

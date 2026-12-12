@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"github.com/LuteceR/SmartUnix/internal/pb/rag"
+	ragservice "github.com/LuteceR/SmartUnix/internal/services/RAGService"
 )
 
 type ragService interface {
@@ -12,7 +13,7 @@ type ragService interface {
 		id string,
 		content string,
 		chunkSize int,
-		payload PayloadBook,
+		payload ragservice.PayloadBook,
 	) error
 	Query(ctx context.Context)
 }

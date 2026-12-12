@@ -19,15 +19,15 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	RAGAssistanService_Add_FullMethodName   = "/rag.rag_service.v1.RAGAssistanService/add"
-	RAGAssistanService_Query_FullMethodName = "/rag.rag_service.v1.RAGAssistanService/query"
+	RAGAssistanService_Add_FullMethodName   = "/rag.rag_service.v1.RAGAssistanService/Add"
+	RAGAssistanService_Query_FullMethodName = "/rag.rag_service.v1.RAGAssistanService/Query"
 )
 
 // RAGAssistanServiceClient is the client API for RAGAssistanService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type RAGAssistanServiceClient interface {
-	Add(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AddRequest, AddResponse], error)
+	Add(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[AddRequest, AddResponse], error)
 	Query(ctx context.Context, in *QueryRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[QueryResponse], error)
 }
 
@@ -39,7 +39,7 @@ func NewRAGAssistanServiceClient(cc grpc.ClientConnInterface) RAGAssistanService
 	return &rAGAssistanServiceClient{cc}
 }
 
-func (c *rAGAssistanServiceClient) Add(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AddRequest, AddResponse], error) {
+func (c *rAGAssistanServiceClient) Add(ctx context.Context, opts ...grpc.CallOption) (grpc.ClientStreamingClient[AddRequest, AddResponse], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	stream, err := c.cc.NewStream(ctx, &RAGAssistanService_ServiceDesc.Streams[0], RAGAssistanService_Add_FullMethodName, cOpts...)
 	if err != nil {
@@ -50,7 +50,7 @@ func (c *rAGAssistanServiceClient) Add(ctx context.Context, opts ...grpc.CallOpt
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type RAGAssistanService_AddClient = grpc.BidiStreamingClient[AddRequest, AddResponse]
+type RAGAssistanService_AddClient = grpc.ClientStreamingClient[AddRequest, AddResponse]
 
 func (c *rAGAssistanServiceClient) Query(ctx context.Context, in *QueryRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[QueryResponse], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
@@ -75,7 +75,7 @@ type RAGAssistanService_QueryClient = grpc.ServerStreamingClient[QueryResponse]
 // All implementations must embed UnimplementedRAGAssistanServiceServer
 // for forward compatibility.
 type RAGAssistanServiceServer interface {
-	Add(grpc.BidiStreamingServer[AddRequest, AddResponse]) error
+	Add(grpc.ClientStreamingServer[AddRequest, AddResponse]) error
 	Query(*QueryRequest, grpc.ServerStreamingServer[QueryResponse]) error
 	mustEmbedUnimplementedRAGAssistanServiceServer()
 }
@@ -87,7 +87,7 @@ type RAGAssistanServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedRAGAssistanServiceServer struct{}
 
-func (UnimplementedRAGAssistanServiceServer) Add(grpc.BidiStreamingServer[AddRequest, AddResponse]) error {
+func (UnimplementedRAGAssistanServiceServer) Add(grpc.ClientStreamingServer[AddRequest, AddResponse]) error {
 	return status.Error(codes.Unimplemented, "method Add not implemented")
 }
 func (UnimplementedRAGAssistanServiceServer) Query(*QueryRequest, grpc.ServerStreamingServer[QueryResponse]) error {
@@ -119,7 +119,7 @@ func _RAGAssistanService_Add_Handler(srv interface{}, stream grpc.ServerStream) 
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type RAGAssistanService_AddServer = grpc.BidiStreamingServer[AddRequest, AddResponse]
+type RAGAssistanService_AddServer = grpc.ClientStreamingServer[AddRequest, AddResponse]
 
 func _RAGAssistanService_Query_Handler(srv interface{}, stream grpc.ServerStream) error {
 	m := new(QueryRequest)
@@ -141,13 +141,12 @@ var RAGAssistanService_ServiceDesc = grpc.ServiceDesc{
 	Methods:     []grpc.MethodDesc{},
 	Streams: []grpc.StreamDesc{
 		{
-			StreamName:    "add",
+			StreamName:    "Add",
 			Handler:       _RAGAssistanService_Add_Handler,
-			ServerStreams: true,
 			ClientStreams: true,
 		},
 		{
-			StreamName:    "query",
+			StreamName:    "Query",
 			Handler:       _RAGAssistanService_Query_Handler,
 			ServerStreams: true,
 		},

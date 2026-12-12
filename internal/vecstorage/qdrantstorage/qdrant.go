@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 
+	ragservice "github.com/LuteceR/SmartUnix/internal/services/RAGService"
 	"github.com/pkg/errors"
 	"github.com/qdrant/go-client/qdrant"
 )
@@ -13,7 +14,7 @@ type QdrantClient struct {
 	collection string
 }
 
-func initClient(host string, port int, collection string) (*QdrantClient, error) {
+func InitClient(host string, port int) (*QdrantClient, error) {
 	client, err := qdrant.NewClient(&qdrant.Config{
 		Host: host,
 		Port: port,
@@ -23,23 +24,72 @@ func initClient(host string, port int, collection string) (*QdrantClient, error)
 	}
 	return &QdrantClient{
 		client,
-		collection,
+		"",
 	}, nil
 }
 
-func (cl *QdrantClient) createCollection() error {
+func (cl *QdrantClient) CreateCollection(collection string, vectorSize uint64) error {
 	ctx := context.Background()
-	err := cl.client.CreateCollection(ctx, &qdrant.CreateCollection{
-		CollectionName: cl.collection,
+	if vectorSize == 0 {
+		return fmt.Errorf("vector size must be greater than zero")
+	}
+
+	exists, err := cl.client.CollectionExists(ctx, collection)
+	if err != nil {
+		return errors.Wrap(err, "Error checking collection")
+	}
+	if exists {
+		cl.collection = collection
+		return nil
+	}
+
+	err = cl.client.CreateCollection(ctx, &qdrant.CreateCollection{
+		CollectionName: collection,
 		VectorsConfig: qdrant.NewVectorsConfig(&qdrant.VectorParams{
-			Size:     4,
+			Size:     vectorSize,
 			Distance: qdrant.Distance_Dot,
 		}),
 	})
 	if err != nil {
 		return errors.Wrap(err, "Error at creating collection")
 	}
+	cl.collection = collection
 	return nil
+}
+
+func (cl *QdrantClient) Search(ctx context.Context, vector []float32, limit int) ([]ragservice.SearchResult, error) {
+	if len(vector) == 0 {
+		return nil, fmt.Errorf("vector is empty")
+	}
+	if limit <= 0 {
+		return nil, fmt.Errorf("limit must be greater than zero")
+	}
+
+	queryLimit := uint64(limit)
+	points, err := cl.client.Query(ctx, &qdrant.QueryPoints{
+		CollectionName: cl.collection,
+		Query:          qdrant.NewQuery(vector...),
+		Limit:          &queryLimit,
+		WithPayload:    qdrant.NewWithPayload(true),
+	})
+	if err != nil {
+		return nil, errors.Wrap(err, "couldn't search Qdrant collection")
+	}
+
+	results := make([]ragservice.SearchResult, 0, len(points))
+	for _, point := range points {
+		if point == nil {
+			continue
+		}
+		textValue, ok := point.Payload["text"]
+		if !ok || textValue == nil {
+			continue
+		}
+		results = append(results, ragservice.SearchResult{
+			Text: textValue.GetStringValue(),
+		})
+	}
+	return results, nil
 }
 
 func (cl *QdrantClient) Upsert(ctx context.Context, id string, vector []float32, payload map[string]any) error {

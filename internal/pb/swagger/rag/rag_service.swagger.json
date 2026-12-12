@@ -18,21 +18,12 @@
   "paths": {
     "/add": {
       "post": {
-        "operationId": "RAGAssistanService_add",
+        "operationId": "RAGAssistanService_Add",
         "responses": {
           "200": {
-            "description": "A successful response.(streaming responses)",
+            "description": "A successful response.",
             "schema": {
-              "type": "object",
-              "properties": {
-                "result": {
-                  "$ref": "#/definitions/v1AddResponse"
-                },
-                "error": {
-                  "$ref": "#/definitions/rpcStatus"
-                }
-              },
-              "title": "Stream result of v1AddResponse"
+              "$ref": "#/definitions/v1AddResponse"
             }
           },
           "default": {
@@ -60,7 +51,7 @@
     },
     "/query": {
       "post": {
-        "operationId": "RAGAssistanService_query",
+        "operationId": "RAGAssistanService_Query",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -185,10 +176,20 @@
       }
     },
     "v1QueryRequest": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string"
+        }
+      }
     },
     "v1QueryResponse": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string"
+        }
+      }
     },
     "v1Subject": {
       "type": "string",

@@ -78,11 +78,13 @@ func (Subject) EnumDescriptor() ([]byte, []int) {
 
 type Book struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Title         string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
-	Subject       Subject                `protobuf:"varint,2,opt,name=subject,proto3,enum=models.book_models.v1.Subject" json:"subject,omitempty"`
-	Author        string                 `protobuf:"bytes,3,opt,name=author,proto3" json:"author,omitempty"`
-	Year          int32                  `protobuf:"varint,4,opt,name=year,proto3" json:"year,omitempty"`
-	Grade         int32                  `protobuf:"varint,5,opt,name=grade,proto3" json:"grade,omitempty"`
+	DocumentId    string                 `protobuf:"bytes,1,opt,name=document_id,json=documentId,proto3" json:"document_id,omitempty"`
+	PdfPath       string                 `protobuf:"bytes,2,opt,name=pdf_path,json=pdfPath,proto3" json:"pdf_path,omitempty"`
+	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Subject       Subject                `protobuf:"varint,4,opt,name=subject,proto3,enum=models.book_models.v1.Subject" json:"subject,omitempty"`
+	Author        string                 `protobuf:"bytes,5,opt,name=author,proto3" json:"author,omitempty"`
+	Year          int32                  `protobuf:"varint,6,opt,name=year,proto3" json:"year,omitempty"`
+	Grade         int32                  `protobuf:"varint,7,opt,name=grade,proto3" json:"grade,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -115,6 +117,20 @@ func (x *Book) ProtoReflect() protoreflect.Message {
 // Deprecated: Use Book.ProtoReflect.Descriptor instead.
 func (*Book) Descriptor() ([]byte, []int) {
 	return file_models_book_models_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *Book) GetDocumentId() string {
+	if x != nil {
+		return x.DocumentId
+	}
+	return ""
+}
+
+func (x *Book) GetPdfPath() string {
+	if x != nil {
+		return x.PdfPath
+	}
+	return ""
 }
 
 func (x *Book) GetTitle() string {
@@ -240,13 +256,16 @@ var File_models_book_models_proto protoreflect.FileDescriptor
 
 const file_models_book_models_proto_rawDesc = "" +
 	"\n" +
-	"\x18models/book_models.proto\x12\x15models.book_models.v1\"\x98\x01\n" +
-	"\x04Book\x12\x14\n" +
-	"\x05title\x18\x01 \x01(\tR\x05title\x128\n" +
-	"\asubject\x18\x02 \x01(\x0e2\x1e.models.book_models.v1.SubjectR\asubject\x12\x16\n" +
-	"\x06author\x18\x03 \x01(\tR\x06author\x12\x12\n" +
-	"\x04year\x18\x04 \x01(\x05R\x04year\x12\x14\n" +
-	"\x05grade\x18\x05 \x01(\x05R\x05grade\"\xc1\x01\n" +
+	"\x18models/book_models.proto\x12\x15models.book_models.v1\"\xd4\x01\n" +
+	"\x04Book\x12\x1f\n" +
+	"\vdocument_id\x18\x01 \x01(\tR\n" +
+	"documentId\x12\x19\n" +
+	"\bpdf_path\x18\x02 \x01(\tR\apdfPath\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x128\n" +
+	"\asubject\x18\x04 \x01(\x0e2\x1e.models.book_models.v1.SubjectR\asubject\x12\x16\n" +
+	"\x06author\x18\x05 \x01(\tR\x06author\x12\x12\n" +
+	"\x04year\x18\x06 \x01(\x05R\x04year\x12\x14\n" +
+	"\x05grade\x18\a \x01(\x05R\x05grade\"\xc1\x01\n" +
 	"\fBookMetadata\x12\x1f\n" +
 	"\vdocument_id\x18\x01 \x01(\tR\n" +
 	"documentId\x12\x14\n" +
