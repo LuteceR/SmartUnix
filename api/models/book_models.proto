@@ -12,6 +12,15 @@ message Book {
   int32 grade = 5;
 }
 
+message BookMetadata {
+  string document_id = 1;
+  string title = 2;
+  string author = 3;
+  int32 year = 4;
+  int32 grade = 5;
+  Subject subject = 6;
+}
+
 enum Subject {
   SUBJECT_UNSPECIFIED = 0;
   SUBJECT_MATHEMATICS = 1;

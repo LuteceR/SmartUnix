@@ -37,7 +37,7 @@ var (
 	_ = metadata.Join
 )
 
-func request_SearchAssistantService_Add_0(ctx context.Context, marshaler runtime.Marshaler, client SearchAssistantServiceClient, req *http.Request, pathParams map[string]string) (SearchAssistantService_AddClient, runtime.ServerMetadata, error) {
+func request_RAGAssistanService_Add_0(ctx context.Context, marshaler runtime.Marshaler, client RAGAssistanServiceClient, req *http.Request, pathParams map[string]string) (RAGAssistanService_AddClient, runtime.ServerMetadata, error) {
 	var metadata runtime.ServerMetadata
 	stream, err := client.Add(ctx)
 	if err != nil {
@@ -80,7 +80,7 @@ func request_SearchAssistantService_Add_0(ctx context.Context, marshaler runtime
 	return stream, metadata, nil
 }
 
-func request_SearchAssistantService_Query_0(ctx context.Context, marshaler runtime.Marshaler, client SearchAssistantServiceClient, req *http.Request, pathParams map[string]string) (SearchAssistantService_QueryClient, runtime.ServerMetadata, error) {
+func request_RAGAssistanService_Query_0(ctx context.Context, marshaler runtime.Marshaler, client RAGAssistanServiceClient, req *http.Request, pathParams map[string]string) (RAGAssistanService_QueryClient, runtime.ServerMetadata, error) {
 	var (
 		protoReq QueryRequest
 		metadata runtime.ServerMetadata
@@ -109,20 +109,20 @@ func request_SearchAssistantService_Query_0(ctx context.Context, marshaler runti
 	return stream, metadata, nil
 }
 
-// RegisterSearchAssistantServiceHandlerServer registers the http handlers for service SearchAssistantService to "mux".
-// UnaryRPC     :call SearchAssistantServiceServer directly.
+// RegisterRAGAssistanServiceHandlerServer registers the http handlers for service RAGAssistanService to "mux".
+// UnaryRPC     :call RAGAssistanServiceServer directly.
 // StreamingRPC :currently unsupported pending https://github.com/grpc/grpc-go/issues/906.
-// Note that using this registration option will cause many gRPC library features to stop working. Consider using RegisterSearchAssistantServiceHandlerFromEndpoint instead.
+// Note that using this registration option will cause many gRPC library features to stop working. Consider using RegisterRAGAssistanServiceHandlerFromEndpoint instead.
 // GRPC interceptors will not work for this type of registration. To use interceptors, you must use the "runtime.WithMiddlewares" option in the "runtime.NewServeMux" call.
-func RegisterSearchAssistantServiceHandlerServer(ctx context.Context, mux *runtime.ServeMux, server SearchAssistantServiceServer) error {
-	mux.Handle(http.MethodPost, pattern_SearchAssistantService_Add_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+func RegisterRAGAssistanServiceHandlerServer(ctx context.Context, mux *runtime.ServeMux, server RAGAssistanServiceServer) error {
+	mux.Handle(http.MethodPost, pattern_RAGAssistanService_Add_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		err := status.Error(codes.Unimplemented, "streaming calls are not yet supported in the in-process transport")
 		_, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
 		runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 		return
 	})
 
-	mux.Handle(http.MethodPost, pattern_SearchAssistantService_Query_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+	mux.Handle(http.MethodPost, pattern_RAGAssistanService_Query_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		err := status.Error(codes.Unimplemented, "streaming calls are not yet supported in the in-process transport")
 		_, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
 		runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
@@ -132,9 +132,9 @@ func RegisterSearchAssistantServiceHandlerServer(ctx context.Context, mux *runti
 	return nil
 }
 
-// RegisterSearchAssistantServiceHandlerFromEndpoint is same as RegisterSearchAssistantServiceHandler but
+// RegisterRAGAssistanServiceHandlerFromEndpoint is same as RegisterRAGAssistanServiceHandler but
 // automatically dials to "endpoint" and closes the connection when "ctx" gets done.
-func RegisterSearchAssistantServiceHandlerFromEndpoint(ctx context.Context, mux *runtime.ServeMux, endpoint string, opts []grpc.DialOption) (err error) {
+func RegisterRAGAssistanServiceHandlerFromEndpoint(ctx context.Context, mux *runtime.ServeMux, endpoint string, opts []grpc.DialOption) (err error) {
 	conn, err := grpc.NewClient(endpoint, opts...)
 	if err != nil {
 		return err
@@ -153,64 +153,64 @@ func RegisterSearchAssistantServiceHandlerFromEndpoint(ctx context.Context, mux 
 			}
 		}()
 	}()
-	return RegisterSearchAssistantServiceHandler(ctx, mux, conn)
+	return RegisterRAGAssistanServiceHandler(ctx, mux, conn)
 }
 
-// RegisterSearchAssistantServiceHandler registers the http handlers for service SearchAssistantService to "mux".
+// RegisterRAGAssistanServiceHandler registers the http handlers for service RAGAssistanService to "mux".
 // The handlers forward requests to the grpc endpoint over "conn".
-func RegisterSearchAssistantServiceHandler(ctx context.Context, mux *runtime.ServeMux, conn *grpc.ClientConn) error {
-	return RegisterSearchAssistantServiceHandlerClient(ctx, mux, NewSearchAssistantServiceClient(conn))
+func RegisterRAGAssistanServiceHandler(ctx context.Context, mux *runtime.ServeMux, conn *grpc.ClientConn) error {
+	return RegisterRAGAssistanServiceHandlerClient(ctx, mux, NewRAGAssistanServiceClient(conn))
 }
 
-// RegisterSearchAssistantServiceHandlerClient registers the http handlers for service SearchAssistantService
-// to "mux". The handlers forward requests to the grpc endpoint over the given implementation of "SearchAssistantServiceClient".
-// Note: the gRPC framework executes interceptors within the gRPC handler. If the passed in "SearchAssistantServiceClient"
+// RegisterRAGAssistanServiceHandlerClient registers the http handlers for service RAGAssistanService
+// to "mux". The handlers forward requests to the grpc endpoint over the given implementation of "RAGAssistanServiceClient".
+// Note: the gRPC framework executes interceptors within the gRPC handler. If the passed in "RAGAssistanServiceClient"
 // doesn't go through the normal gRPC flow (creating a gRPC client etc.) then it will be up to the passed in
-// "SearchAssistantServiceClient" to call the correct interceptors. This client ignores the HTTP middlewares.
-func RegisterSearchAssistantServiceHandlerClient(ctx context.Context, mux *runtime.ServeMux, client SearchAssistantServiceClient) error {
-	mux.Handle(http.MethodPost, pattern_SearchAssistantService_Add_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+// "RAGAssistanServiceClient" to call the correct interceptors. This client ignores the HTTP middlewares.
+func RegisterRAGAssistanServiceHandlerClient(ctx context.Context, mux *runtime.ServeMux, client RAGAssistanServiceClient) error {
+	mux.Handle(http.MethodPost, pattern_RAGAssistanService_Add_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/rag.rag_service.v1.SearchAssistantService/Add", runtime.WithHTTPPathPattern("/add"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/rag.rag_service.v1.RAGAssistanService/Add", runtime.WithHTTPPathPattern("/add"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
 		}
-		resp, md, err := request_SearchAssistantService_Add_0(annotatedContext, inboundMarshaler, client, req, pathParams)
+		resp, md, err := request_RAGAssistanService_Add_0(annotatedContext, inboundMarshaler, client, req, pathParams)
 		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
 		if err != nil {
 			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
 			return
 		}
-		forward_SearchAssistantService_Add_0(annotatedContext, mux, outboundMarshaler, w, req, func() (proto.Message, error) { return resp.Recv() }, mux.GetForwardResponseOptions()...)
+		forward_RAGAssistanService_Add_0(annotatedContext, mux, outboundMarshaler, w, req, func() (proto.Message, error) { return resp.Recv() }, mux.GetForwardResponseOptions()...)
 	})
-	mux.Handle(http.MethodPost, pattern_SearchAssistantService_Query_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+	mux.Handle(http.MethodPost, pattern_RAGAssistanService_Query_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
-		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/rag.rag_service.v1.SearchAssistantService/Query", runtime.WithHTTPPathPattern("/query"))
+		annotatedContext, err := runtime.AnnotateContext(ctx, mux, req, "/rag.rag_service.v1.RAGAssistanService/Query", runtime.WithHTTPPathPattern("/query"))
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
 		}
-		resp, md, err := request_SearchAssistantService_Query_0(annotatedContext, inboundMarshaler, client, req, pathParams)
+		resp, md, err := request_RAGAssistanService_Query_0(annotatedContext, inboundMarshaler, client, req, pathParams)
 		annotatedContext = runtime.NewServerMetadataContext(annotatedContext, md)
 		if err != nil {
 			runtime.HTTPError(annotatedContext, mux, outboundMarshaler, w, req, err)
 			return
 		}
-		forward_SearchAssistantService_Query_0(annotatedContext, mux, outboundMarshaler, w, req, func() (proto.Message, error) { return resp.Recv() }, mux.GetForwardResponseOptions()...)
+		forward_RAGAssistanService_Query_0(annotatedContext, mux, outboundMarshaler, w, req, func() (proto.Message, error) { return resp.Recv() }, mux.GetForwardResponseOptions()...)
 	})
 	return nil
 }
 
 var (
-	pattern_SearchAssistantService_Add_0   = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"add"}, ""))
-	pattern_SearchAssistantService_Query_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"query"}, ""))
+	pattern_RAGAssistanService_Add_0   = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"add"}, ""))
+	pattern_RAGAssistanService_Query_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"query"}, ""))
 )
 
 var (
-	forward_SearchAssistantService_Add_0   = runtime.ForwardResponseStream
-	forward_SearchAssistantService_Query_0 = runtime.ForwardResponseStream
+	forward_RAGAssistanService_Add_0   = runtime.ForwardResponseStream
+	forward_RAGAssistanService_Query_0 = runtime.ForwardResponseStream
 )

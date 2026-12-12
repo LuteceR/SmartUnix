@@ -7,7 +7,7 @@ import "models/book_models.proto";
 
 option go_package = "github.com/LuteceR/SmartUnix/internal/pb/rag";
 
-service SearchAssistantService {
+service RAGAssistanService {
   rpc add(stream AddRequest) returns (stream AddResponse) {
     option (google.api.http) = {
       post: "/add"
@@ -24,11 +24,17 @@ service SearchAssistantService {
 }
 
 message AddRequest {
-  models.book_models.v1.Book books = 1;
+  oneof data {
+    models.book_models.v1.BookMetadata metadata = 1;
+    bytes pdf_chunk = 2;
+  }
 }
 
 message AddResponse {
-  uint64 books_loaded = 1;
+  string document_id = 1;
+  uint64 chunks_processed = 2;
+  bool completed = 3;
+  string message = 4;
 }
 
 message QueryRequest {}

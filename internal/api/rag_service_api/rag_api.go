@@ -1,0 +1,29 @@
+package rag_service_api
+
+import (
+	"context"
+
+	"github.com/LuteceR/SmartUnix/internal/pb/rag"
+)
+
+type ragService interface {
+	Add(
+		ctx context.Context,
+		id string,
+		content string,
+		chunkSize int,
+		payload PayloadBook,
+	) error
+	Query(ctx context.Context)
+}
+
+type RagServiceAPI struct {
+	rag.UnimplementedRAGAssistanServiceServer
+	ragService ragService
+}
+
+func NewRagServiceAPI(ragServiceAPI ragService) *RagServiceAPI {
+	return &RagServiceAPI{
+		ragService: ragServiceAPI,
+	}
+}

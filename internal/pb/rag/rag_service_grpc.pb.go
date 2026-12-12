@@ -19,29 +19,29 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SearchAssistantService_Add_FullMethodName   = "/rag.rag_service.v1.SearchAssistantService/add"
-	SearchAssistantService_Query_FullMethodName = "/rag.rag_service.v1.SearchAssistantService/query"
+	RAGAssistanService_Add_FullMethodName   = "/rag.rag_service.v1.RAGAssistanService/add"
+	RAGAssistanService_Query_FullMethodName = "/rag.rag_service.v1.RAGAssistanService/query"
 )
 
-// SearchAssistantServiceClient is the client API for SearchAssistantService service.
+// RAGAssistanServiceClient is the client API for RAGAssistanService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type SearchAssistantServiceClient interface {
+type RAGAssistanServiceClient interface {
 	Add(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AddRequest, AddResponse], error)
 	Query(ctx context.Context, in *QueryRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[QueryResponse], error)
 }
 
-type searchAssistantServiceClient struct {
+type rAGAssistanServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewSearchAssistantServiceClient(cc grpc.ClientConnInterface) SearchAssistantServiceClient {
-	return &searchAssistantServiceClient{cc}
+func NewRAGAssistanServiceClient(cc grpc.ClientConnInterface) RAGAssistanServiceClient {
+	return &rAGAssistanServiceClient{cc}
 }
 
-func (c *searchAssistantServiceClient) Add(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AddRequest, AddResponse], error) {
+func (c *rAGAssistanServiceClient) Add(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[AddRequest, AddResponse], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	stream, err := c.cc.NewStream(ctx, &SearchAssistantService_ServiceDesc.Streams[0], SearchAssistantService_Add_FullMethodName, cOpts...)
+	stream, err := c.cc.NewStream(ctx, &RAGAssistanService_ServiceDesc.Streams[0], RAGAssistanService_Add_FullMethodName, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -50,11 +50,11 @@ func (c *searchAssistantServiceClient) Add(ctx context.Context, opts ...grpc.Cal
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type SearchAssistantService_AddClient = grpc.BidiStreamingClient[AddRequest, AddResponse]
+type RAGAssistanService_AddClient = grpc.BidiStreamingClient[AddRequest, AddResponse]
 
-func (c *searchAssistantServiceClient) Query(ctx context.Context, in *QueryRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[QueryResponse], error) {
+func (c *rAGAssistanServiceClient) Query(ctx context.Context, in *QueryRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[QueryResponse], error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	stream, err := c.cc.NewStream(ctx, &SearchAssistantService_ServiceDesc.Streams[1], SearchAssistantService_Query_FullMethodName, cOpts...)
+	stream, err := c.cc.NewStream(ctx, &RAGAssistanService_ServiceDesc.Streams[1], RAGAssistanService_Query_FullMethodName, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -69,87 +69,86 @@ func (c *searchAssistantServiceClient) Query(ctx context.Context, in *QueryReque
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type SearchAssistantService_QueryClient = grpc.ServerStreamingClient[QueryResponse]
+type RAGAssistanService_QueryClient = grpc.ServerStreamingClient[QueryResponse]
 
-// SearchAssistantServiceServer is the server API for SearchAssistantService service.
-// All implementations must embed UnimplementedSearchAssistantServiceServer
+// RAGAssistanServiceServer is the server API for RAGAssistanService service.
+// All implementations must embed UnimplementedRAGAssistanServiceServer
 // for forward compatibility.
-type SearchAssistantServiceServer interface {
+type RAGAssistanServiceServer interface {
 	Add(grpc.BidiStreamingServer[AddRequest, AddResponse]) error
 	Query(*QueryRequest, grpc.ServerStreamingServer[QueryResponse]) error
-	mustEmbedUnimplementedSearchAssistantServiceServer()
+	mustEmbedUnimplementedRAGAssistanServiceServer()
 }
 
-// UnimplementedSearchAssistantServiceServer must be embedded to have
+// UnimplementedRAGAssistanServiceServer must be embedded to have
 // forward compatible implementations.
 //
 // NOTE: this should be embedded by value instead of pointer to avoid a nil
 // pointer dereference when methods are called.
-type UnimplementedSearchAssistantServiceServer struct{}
+type UnimplementedRAGAssistanServiceServer struct{}
 
-func (UnimplementedSearchAssistantServiceServer) Add(grpc.BidiStreamingServer[AddRequest, AddResponse]) error {
+func (UnimplementedRAGAssistanServiceServer) Add(grpc.BidiStreamingServer[AddRequest, AddResponse]) error {
 	return status.Error(codes.Unimplemented, "method Add not implemented")
 }
-func (UnimplementedSearchAssistantServiceServer) Query(*QueryRequest, grpc.ServerStreamingServer[QueryResponse]) error {
+func (UnimplementedRAGAssistanServiceServer) Query(*QueryRequest, grpc.ServerStreamingServer[QueryResponse]) error {
 	return status.Error(codes.Unimplemented, "method Query not implemented")
 }
-func (UnimplementedSearchAssistantServiceServer) mustEmbedUnimplementedSearchAssistantServiceServer() {
-}
-func (UnimplementedSearchAssistantServiceServer) testEmbeddedByValue() {}
+func (UnimplementedRAGAssistanServiceServer) mustEmbedUnimplementedRAGAssistanServiceServer() {}
+func (UnimplementedRAGAssistanServiceServer) testEmbeddedByValue()                            {}
 
-// UnsafeSearchAssistantServiceServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to SearchAssistantServiceServer will
+// UnsafeRAGAssistanServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to RAGAssistanServiceServer will
 // result in compilation errors.
-type UnsafeSearchAssistantServiceServer interface {
-	mustEmbedUnimplementedSearchAssistantServiceServer()
+type UnsafeRAGAssistanServiceServer interface {
+	mustEmbedUnimplementedRAGAssistanServiceServer()
 }
 
-func RegisterSearchAssistantServiceServer(s grpc.ServiceRegistrar, srv SearchAssistantServiceServer) {
-	// If the following call panics, it indicates UnimplementedSearchAssistantServiceServer was
+func RegisterRAGAssistanServiceServer(s grpc.ServiceRegistrar, srv RAGAssistanServiceServer) {
+	// If the following call panics, it indicates UnimplementedRAGAssistanServiceServer was
 	// embedded by pointer and is nil.  This will cause panics if an
 	// unimplemented method is ever invoked, so we test this at initialization
 	// time to prevent it from happening at runtime later due to I/O.
 	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
 		t.testEmbeddedByValue()
 	}
-	s.RegisterService(&SearchAssistantService_ServiceDesc, srv)
+	s.RegisterService(&RAGAssistanService_ServiceDesc, srv)
 }
 
-func _SearchAssistantService_Add_Handler(srv interface{}, stream grpc.ServerStream) error {
-	return srv.(SearchAssistantServiceServer).Add(&grpc.GenericServerStream[AddRequest, AddResponse]{ServerStream: stream})
+func _RAGAssistanService_Add_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(RAGAssistanServiceServer).Add(&grpc.GenericServerStream[AddRequest, AddResponse]{ServerStream: stream})
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type SearchAssistantService_AddServer = grpc.BidiStreamingServer[AddRequest, AddResponse]
+type RAGAssistanService_AddServer = grpc.BidiStreamingServer[AddRequest, AddResponse]
 
-func _SearchAssistantService_Query_Handler(srv interface{}, stream grpc.ServerStream) error {
+func _RAGAssistanService_Query_Handler(srv interface{}, stream grpc.ServerStream) error {
 	m := new(QueryRequest)
 	if err := stream.RecvMsg(m); err != nil {
 		return err
 	}
-	return srv.(SearchAssistantServiceServer).Query(m, &grpc.GenericServerStream[QueryRequest, QueryResponse]{ServerStream: stream})
+	return srv.(RAGAssistanServiceServer).Query(m, &grpc.GenericServerStream[QueryRequest, QueryResponse]{ServerStream: stream})
 }
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
-type SearchAssistantService_QueryServer = grpc.ServerStreamingServer[QueryResponse]
+type RAGAssistanService_QueryServer = grpc.ServerStreamingServer[QueryResponse]
 
-// SearchAssistantService_ServiceDesc is the grpc.ServiceDesc for SearchAssistantService service.
+// RAGAssistanService_ServiceDesc is the grpc.ServiceDesc for RAGAssistanService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var SearchAssistantService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "rag.rag_service.v1.SearchAssistantService",
-	HandlerType: (*SearchAssistantServiceServer)(nil),
+var RAGAssistanService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "rag.rag_service.v1.RAGAssistanService",
+	HandlerType: (*RAGAssistanServiceServer)(nil),
 	Methods:     []grpc.MethodDesc{},
 	Streams: []grpc.StreamDesc{
 		{
 			StreamName:    "add",
-			Handler:       _SearchAssistantService_Add_Handler,
+			Handler:       _RAGAssistanService_Add_Handler,
 			ServerStreams: true,
 			ClientStreams: true,
 		},
 		{
 			StreamName:    "query",
-			Handler:       _SearchAssistantService_Query_Handler,
+			Handler:       _RAGAssistanService_Query_Handler,
 			ServerStreams: true,
 		},
 	},

@@ -24,8 +24,12 @@ const (
 )
 
 type AddRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Books         *models.Book           `protobuf:"bytes,1,opt,name=books,proto3" json:"books,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Data:
+	//
+	//	*AddRequest_Metadata
+	//	*AddRequest_PdfChunk
+	Data          isAddRequest_Data `protobuf_oneof:"data"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -60,18 +64,55 @@ func (*AddRequest) Descriptor() ([]byte, []int) {
 	return file_rag_rag_service_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *AddRequest) GetBooks() *models.Book {
+func (x *AddRequest) GetData() isAddRequest_Data {
 	if x != nil {
-		return x.Books
+		return x.Data
 	}
 	return nil
 }
 
+func (x *AddRequest) GetMetadata() *models.BookMetadata {
+	if x != nil {
+		if x, ok := x.Data.(*AddRequest_Metadata); ok {
+			return x.Metadata
+		}
+	}
+	return nil
+}
+
+func (x *AddRequest) GetPdfChunk() []byte {
+	if x != nil {
+		if x, ok := x.Data.(*AddRequest_PdfChunk); ok {
+			return x.PdfChunk
+		}
+	}
+	return nil
+}
+
+type isAddRequest_Data interface {
+	isAddRequest_Data()
+}
+
+type AddRequest_Metadata struct {
+	Metadata *models.BookMetadata `protobuf:"bytes,1,opt,name=metadata,proto3,oneof"`
+}
+
+type AddRequest_PdfChunk struct {
+	PdfChunk []byte `protobuf:"bytes,2,opt,name=pdf_chunk,json=pdfChunk,proto3,oneof"`
+}
+
+func (*AddRequest_Metadata) isAddRequest_Data() {}
+
+func (*AddRequest_PdfChunk) isAddRequest_Data() {}
+
 type AddResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	BooksLoaded   uint64                 `protobuf:"varint,1,opt,name=books_loaded,json=booksLoaded,proto3" json:"books_loaded,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	DocumentId      string                 `protobuf:"bytes,1,opt,name=document_id,json=documentId,proto3" json:"document_id,omitempty"`
+	ChunksProcessed uint64                 `protobuf:"varint,2,opt,name=chunks_processed,json=chunksProcessed,proto3" json:"chunks_processed,omitempty"`
+	Completed       bool                   `protobuf:"varint,3,opt,name=completed,proto3" json:"completed,omitempty"`
+	Message         string                 `protobuf:"bytes,4,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *AddResponse) Reset() {
@@ -104,11 +145,32 @@ func (*AddResponse) Descriptor() ([]byte, []int) {
 	return file_rag_rag_service_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *AddResponse) GetBooksLoaded() uint64 {
+func (x *AddResponse) GetDocumentId() string {
 	if x != nil {
-		return x.BooksLoaded
+		return x.DocumentId
+	}
+	return ""
+}
+
+func (x *AddResponse) GetChunksProcessed() uint64 {
+	if x != nil {
+		return x.ChunksProcessed
 	}
 	return 0
+}
+
+func (x *AddResponse) GetCompleted() bool {
+	if x != nil {
+		return x.Completed
+	}
+	return false
+}
+
+func (x *AddResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
 }
 
 type QueryRequest struct {
@@ -187,15 +249,21 @@ var File_rag_rag_service_proto protoreflect.FileDescriptor
 
 const file_rag_rag_service_proto_rawDesc = "" +
 	"\n" +
-	"\x15rag/rag_service.proto\x12\x12rag.rag_service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x18models/book_models.proto\"?\n" +
+	"\x15rag/rag_service.proto\x12\x12rag.rag_service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x18models/book_models.proto\"v\n" +
 	"\n" +
-	"AddRequest\x121\n" +
-	"\x05books\x18\x01 \x01(\v2\x1b.models.book_models.v1.BookR\x05books\"0\n" +
-	"\vAddResponse\x12!\n" +
-	"\fbooks_loaded\x18\x01 \x01(\x04R\vbooksLoaded\"\x0e\n" +
+	"AddRequest\x12A\n" +
+	"\bmetadata\x18\x01 \x01(\v2#.models.book_models.v1.BookMetadataH\x00R\bmetadata\x12\x1d\n" +
+	"\tpdf_chunk\x18\x02 \x01(\fH\x00R\bpdfChunkB\x06\n" +
+	"\x04data\"\x91\x01\n" +
+	"\vAddResponse\x12\x1f\n" +
+	"\vdocument_id\x18\x01 \x01(\tR\n" +
+	"documentId\x12)\n" +
+	"\x10chunks_processed\x18\x02 \x01(\x04R\x0fchunksProcessed\x12\x1c\n" +
+	"\tcompleted\x18\x03 \x01(\bR\tcompleted\x12\x18\n" +
+	"\amessage\x18\x04 \x01(\tR\amessage\"\x0e\n" +
 	"\fQueryRequest\"\x0f\n" +
-	"\rQueryResponse2\xd8\x01\n" +
-	"\x16SearchAssistantService\x12[\n" +
+	"\rQueryResponse2\xd4\x01\n" +
+	"\x12RAGAssistanService\x12[\n" +
 	"\x03add\x12\x1e.rag.rag_service.v1.AddRequest\x1a\x1f.rag.rag_service.v1.AddResponse\"\x0f\x82\xd3\xe4\x93\x02\t:\x01*\"\x04/add(\x010\x01\x12a\n" +
 	"\x05query\x12 .rag.rag_service.v1.QueryRequest\x1a!.rag.rag_service.v1.QueryResponse\"\x11\x82\xd3\xe4\x93\x02\v:\x01*\"\x06/query0\x01B.Z,github.com/LuteceR/SmartUnix/internal/pb/ragb\x06proto3"
 
@@ -213,18 +281,18 @@ func file_rag_rag_service_proto_rawDescGZIP() []byte {
 
 var file_rag_rag_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_rag_rag_service_proto_goTypes = []any{
-	(*AddRequest)(nil),    // 0: rag.rag_service.v1.AddRequest
-	(*AddResponse)(nil),   // 1: rag.rag_service.v1.AddResponse
-	(*QueryRequest)(nil),  // 2: rag.rag_service.v1.QueryRequest
-	(*QueryResponse)(nil), // 3: rag.rag_service.v1.QueryResponse
-	(*models.Book)(nil),   // 4: models.book_models.v1.Book
+	(*AddRequest)(nil),          // 0: rag.rag_service.v1.AddRequest
+	(*AddResponse)(nil),         // 1: rag.rag_service.v1.AddResponse
+	(*QueryRequest)(nil),        // 2: rag.rag_service.v1.QueryRequest
+	(*QueryResponse)(nil),       // 3: rag.rag_service.v1.QueryResponse
+	(*models.BookMetadata)(nil), // 4: models.book_models.v1.BookMetadata
 }
 var file_rag_rag_service_proto_depIdxs = []int32{
-	4, // 0: rag.rag_service.v1.AddRequest.books:type_name -> models.book_models.v1.Book
-	0, // 1: rag.rag_service.v1.SearchAssistantService.add:input_type -> rag.rag_service.v1.AddRequest
-	2, // 2: rag.rag_service.v1.SearchAssistantService.query:input_type -> rag.rag_service.v1.QueryRequest
-	1, // 3: rag.rag_service.v1.SearchAssistantService.add:output_type -> rag.rag_service.v1.AddResponse
-	3, // 4: rag.rag_service.v1.SearchAssistantService.query:output_type -> rag.rag_service.v1.QueryResponse
+	4, // 0: rag.rag_service.v1.AddRequest.metadata:type_name -> models.book_models.v1.BookMetadata
+	0, // 1: rag.rag_service.v1.RAGAssistanService.add:input_type -> rag.rag_service.v1.AddRequest
+	2, // 2: rag.rag_service.v1.RAGAssistanService.query:input_type -> rag.rag_service.v1.QueryRequest
+	1, // 3: rag.rag_service.v1.RAGAssistanService.add:output_type -> rag.rag_service.v1.AddResponse
+	3, // 4: rag.rag_service.v1.RAGAssistanService.query:output_type -> rag.rag_service.v1.QueryResponse
 	3, // [3:5] is the sub-list for method output_type
 	1, // [1:3] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -236,6 +304,10 @@ func init() { file_rag_rag_service_proto_init() }
 func file_rag_rag_service_proto_init() {
 	if File_rag_rag_service_proto != nil {
 		return
+	}
+	file_rag_rag_service_proto_msgTypes[0].OneofWrappers = []any{
+		(*AddRequest_Metadata)(nil),
+		(*AddRequest_PdfChunk)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

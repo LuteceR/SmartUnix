@@ -6,7 +6,7 @@
   },
   "tags": [
     {
-      "name": "SearchAssistantService"
+      "name": "RAGAssistanService"
     }
   ],
   "consumes": [
@@ -18,7 +18,7 @@
   "paths": {
     "/add": {
       "post": {
-        "operationId": "SearchAssistantService_add",
+        "operationId": "RAGAssistanService_add",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -54,13 +54,13 @@
           }
         ],
         "tags": [
-          "SearchAssistantService"
+          "RAGAssistanService"
         ]
       }
     },
     "/query": {
       "post": {
-        "operationId": "SearchAssistantService_query",
+        "operationId": "RAGAssistanService_query",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -95,7 +95,7 @@
           }
         ],
         "tags": [
-          "SearchAssistantService"
+          "RAGAssistanService"
         ]
       }
     }
@@ -132,28 +132,41 @@
     "v1AddRequest": {
       "type": "object",
       "properties": {
-        "books": {
-          "$ref": "#/definitions/v1Book"
+        "metadata": {
+          "$ref": "#/definitions/v1BookMetadata"
+        },
+        "pdfChunk": {
+          "type": "string",
+          "format": "byte"
         }
       }
     },
     "v1AddResponse": {
       "type": "object",
       "properties": {
-        "booksLoaded": {
+        "documentId": {
+          "type": "string"
+        },
+        "chunksProcessed": {
           "type": "string",
           "format": "uint64"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
         }
       }
     },
-    "v1Book": {
+    "v1BookMetadata": {
       "type": "object",
       "properties": {
-        "title": {
+        "documentId": {
           "type": "string"
         },
-        "subject": {
-          "$ref": "#/definitions/v1Subject"
+        "title": {
+          "type": "string"
         },
         "author": {
           "type": "string"
@@ -165,6 +178,9 @@
         "grade": {
           "type": "integer",
           "format": "int32"
+        },
+        "subject": {
+          "$ref": "#/definitions/v1Subject"
         }
       }
     },
