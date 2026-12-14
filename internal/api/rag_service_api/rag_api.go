@@ -20,7 +20,8 @@ type ragService interface {
 
 type RagServiceAPI struct {
 	rag.UnimplementedRAGAssistanServiceServer
-	ragService ragService
+	ragService    ragService
+	vectorStorage ragservice.VectorStore
 }
 
 func NewRagServiceAPI(ragServiceAPI ragService) *RagServiceAPI {

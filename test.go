@@ -1,93 +1,102 @@
 package main
 
 import (
-	"bytes"
 	"context"
 	"fmt"
+	"io"
 	"log"
 	"os"
-	"strconv"
+	"time"
 
-	"github.com/LuteceR/SmartUnix/config"
-	"github.com/LuteceR/SmartUnix/internal/bootstrap"
-	ragservice "github.com/LuteceR/SmartUnix/internal/services/RAGService"
-	"github.com/ledongthuc/pdf"
+	models "github.com/LuteceR/SmartUnix/internal/pb/models"
+	rag "github.com/LuteceR/SmartUnix/internal/pb/rag"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
 )
 
-const defaultChunkSize = 300
+func main() {
+	pdfPath := `C:\Users\lagge\Downloads\samilkina_n__informatika_injenernie_klassi_8_11_praktikum_1.pdf`
 
-func readPDF(path string) (string, error) {
-	file, reader, err := pdf.Open(path)
+	// Your gRPC server listens on 50067 in the repository version.
+	conn, err := grpc.NewClient(
+		"localhost:50067",
+		grpc.WithTransportCredentials(insecure.NewCredentials()),
+	)
 	if err != nil {
-		return "", fmt.Errorf("open PDF %q: %w", path, err)
+		log.Fatal(err)
+	}
+	defer conn.Close()
+
+	client := rag.NewRAGAssistanServiceClient(conn)
+
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+
+	stream, err := client.Add(ctx)
+	if err != nil {
+		log.Fatal("cannot open upload stream: ", err)
+	}
+
+	documentID := fmt.Sprintf("test-%d", time.Now().Unix())
+
+	// First message: metadata.
+	err = stream.Send(&rag.AddRequest{
+		Data: &rag.AddRequest_Metadata{
+			Metadata: &models.BookMetadata{
+				DocumentId: documentID,
+				Title:      "Test Book",
+				Author:     "Test Author",
+				Year:       2024,
+				Grade:      10,
+				Subject:    models.Subject_SUBJECT_MATHEMATICS,
+			},
+		},
+	})
+	if err != nil {
+		log.Fatal("cannot send metadata: ", err)
+	}
+
+	// Read PDF.
+	file, err := os.Open(pdfPath)
+	if err != nil {
+		log.Fatal("cannot open PDF: ", err)
 	}
 	defer file.Close()
 
-	textReader, err := reader.GetPlainText()
-	if err != nil {
-		return "", fmt.Errorf("extract text from PDF %q: %w", path, err)
-	}
+	// Send PDF data in 1 MB chunks.
+	buffer := make([]byte, 1<<20)
+	var total int64
 
-	var text bytes.Buffer
-	if _, err := text.ReadFrom(textReader); err != nil {
-		return "", fmt.Errorf("read extracted PDF text: %w", err)
-	}
-	return text.String(), nil
-}
+	for {
+		n, readErr := file.Read(buffer)
 
-func main() {
-	if len(os.Args) < 3 {
-		log.Fatalf("usage: go run test.go <config.yaml> <book.pdf> [chunk-size]")
-	}
+		if n > 0 {
+			err = stream.Send(&rag.AddRequest{
+				Data: &rag.AddRequest_PdfChunk{
+					PdfChunk: buffer[:n],
+				},
+			})
+			if err != nil {
+				log.Fatal("cannot send PDF chunk: ", err)
+			}
 
-	configPath := os.Args[1]
-	pdfPath := os.Args[2]
-	chunkSize := defaultChunkSize
-	if len(os.Args) > 3 {
-		var err error
-		chunkSize, err = strconv.Atoi(os.Args[3])
-		if err != nil {
-			log.Fatalf("invalid chunk size %q: %v", os.Args[3], err)
+			total += int64(n)
+			log.Printf("Sent %d bytes", total)
+		}
+
+		if readErr == io.EOF {
+			break
+		}
+		if readErr != nil {
+			log.Fatal("cannot read PDF: ", readErr)
 		}
 	}
 
-	cfg, err := config.LoadConfig(configPath)
+	// Finish the stream and receive the response.
+	response, err := stream.CloseAndRecv()
 	if err != nil {
-		log.Fatalf("load config: %v", err)
+		log.Fatal("upload failed: ", err)
 	}
 
-	content, err := readPDF(pdfPath)
-	if err != nil {
-		log.Fatalf("read PDF: %v", err)
-	}
-	fmt.Printf("PDF text extracted: %d characters\n", len(content))
-
-	chunks, err := ragservice.ChunkText(content, chunkSize, ragservice.DefaultOverlapSize)
-	if err != nil {
-		log.Fatalf("chunk PDF: %v", err)
-	}
-	fmt.Printf("PDF chunked: %d chunks\n", len(chunks))
-
-	vectorStore := bootstrap.InitVectorStorage(
-		cfg,
-		cfg.Qdrant.Host,
-		cfg.Qdrant.PortgRPC,
-		cfg.Qdrant.Collection,
-	)
-	ragService := bootstrap.InitRAGService(cfg, vectorStore)
-
-	documentID := "test-" + strconv.Itoa(os.Getpid())
-	payload := ragservice.PayloadBook{
-		DocumentID: documentID,
-		BookName:   "Test PDF",
-		Author:     "Test Author",
-		Text:       content,
-	}
-
-	ctx := context.Background()
-	if err := ragService.Add(ctx, documentID, content, chunkSize, payload); err != nil {
-		log.Fatalf("add PDF to Qdrant: %v", err)
-	}
-
-	fmt.Printf("PDF added to Qdrant collection %q as document %q\n", cfg.Qdrant.Collection, documentID)
+	log.Printf("Upload response: %+v", response)
 }

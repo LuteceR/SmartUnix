@@ -2,14 +2,13 @@ package main
 
 import (
 	"fmt"
-	"os"
 
 	"github.com/LuteceR/SmartUnix/config"
 	"github.com/LuteceR/SmartUnix/internal/bootstrap"
 )
 
 func main() {
-	cfg, err := config.LoadConfig(os.Getenv("configPath"))
+	cfg, err := config.LoadConfig("config.yaml")
 	if err != nil {
 		panic(fmt.Sprintf("Error at reading config file, %v", err))
 	}

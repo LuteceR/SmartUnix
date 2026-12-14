@@ -29,7 +29,7 @@ type PayloadChunk struct {
 	Text       string
 }
 
-func readPdf(path string) (string, error) {
+func ReadPDF(path string) (string, error) {
 	f, r, err := pdf.Open(path)
 	// remember close file
 	if err != nil {
@@ -56,7 +56,7 @@ func chunkPointID(documentID string, chunkIndex int) string {
 }
 
 func (pb *PayloadBook) loadPdf(path string, bookName string, author string) error {
-	content, err := readPdf(path)
+	content, err := ReadPDF(path)
 	if err != nil {
 		return errors.Wrapf(err, "Couldn't read pdf file: %s", path)
 	}
