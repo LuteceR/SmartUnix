@@ -16,6 +16,9 @@ func main() {
 
 	vectorStore := bootstrap.InitVectorStorage(cfg, cfg.Qdrant.Host, cfg.Qdrant.PortgRPC, cfg.Qdrant.Collection)
 	ragService := bootstrap.InitRAGService(cfg, vectorStore)
-	ragProcessor := bootstrap.InitInfoProcessor(*ragService)
+	ragProcessor := bootstrap.InitInfoProcessor(ragService)
+	addConsumer := bootstrap.InitUpsertBookConsumer(cfg, ragProcessor)
+	ragAPI := bootstrap.InitRagAPI(ragService)
 
+	bootstrap.AppRun(ragAPI, addConsumer)
 }

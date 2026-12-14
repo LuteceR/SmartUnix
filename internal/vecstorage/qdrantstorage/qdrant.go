@@ -107,7 +107,7 @@ func (cl *QdrantClient) Upsert(ctx context.Context, id string, vector []float32,
 		},
 	})
 	if err != nil {
-		return fmt.Errorf("couldn't upsert vector into Qdrant's collection")
+		return fmt.Errorf("couldn't upsert vector into Qdrant's collection: %w", err)
 	}
 	return nil
 }

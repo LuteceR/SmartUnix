@@ -16,7 +16,7 @@ type AddDocumentConsumer struct {
 	topicName            string
 }
 
-func NewBookUpsertConsumer(
+func NewDocumentConsumer(
 	addDocumentProcessor addDocumentProcessor,
 	kafkaBroker []string,
 	topicName string) *AddDocumentConsumer {

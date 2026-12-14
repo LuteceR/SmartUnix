@@ -1,63 +1,93 @@
 package main
 
 import (
+	"bytes"
+	"context"
 	"fmt"
 	"log"
 	"os"
+	"strconv"
 
-	"go.yaml.in/yaml/v4"
+	"github.com/LuteceR/SmartUnix/config"
+	"github.com/LuteceR/SmartUnix/internal/bootstrap"
+	ragservice "github.com/LuteceR/SmartUnix/internal/services/RAGService"
+	"github.com/ledongthuc/pdf"
 )
 
-type Config struct {
-	LlamaServer  LlamaServerConfig `yaml:"LlamaServer"`
-	Qdrant       QdrantConfig      `yaml:"Qdrant"`
-	Kafka        KafkaConfig       `yaml:"kafka"`
-	Redis        RedisConfig       `yaml:"redis"`
-	GoogleAPIKey string            `yaml:"GOOGLE_API_KEY"`
-}
+const defaultChunkSize = 300
 
-type LlamaServerConfig struct {
-	Host string `yaml:"host"`
-	Port int    `yaml:"port"`
-}
-
-type QdrantConfig struct {
-	Host     string `yaml:"host"`
-	PortHTTP int    `yaml:"portHTTP"`
-	PortgRPC int    `yaml:"portgRPC"`
-}
-
-type KafkaConfig struct {
-	Host string `yaml:"host"`
-	Port int    `yaml:"port"`
-}
-
-type RedisConfig struct {
-	Host string `yaml:"host"`
-	Port int    `yaml:"port"`
-}
-
-func LoadConfig(filename string) (*Config, error) {
-	data, err := os.ReadFile(filename)
-
+func readPDF(path string) (string, error) {
+	file, reader, err := pdf.Open(path)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read config file: %w", err)
+		return "", fmt.Errorf("open PDF %q: %w", path, err)
+	}
+	defer file.Close()
+
+	textReader, err := reader.GetPlainText()
+	if err != nil {
+		return "", fmt.Errorf("extract text from PDF %q: %w", path, err)
 	}
 
-	var config Config
-	err = yaml.Unmarshal(data, &config)
-	if err != nil {
-		return nil, fmt.Errorf("failed to unmarshal YAML: %w", err)
+	var text bytes.Buffer
+	if _, err := text.ReadFrom(textReader); err != nil {
+		return "", fmt.Errorf("read extracted PDF text: %w", err)
 	}
-
-	return &config, nil
+	return text.String(), nil
 }
 
 func main() {
-	cfg, err := LoadConfig("config.yaml")
-	if err != nil {
-		log.Fatal(err)
+	if len(os.Args) < 3 {
+		log.Fatalf("usage: go run test.go <config.yaml> <book.pdf> [chunk-size]")
 	}
-	cfg.GoogleAPIKey = os.ExpandEnv(cfg.GoogleAPIKey)
-	fmt.Print(cfg.GoogleAPIKey)
+
+	configPath := os.Args[1]
+	pdfPath := os.Args[2]
+	chunkSize := defaultChunkSize
+	if len(os.Args) > 3 {
+		var err error
+		chunkSize, err = strconv.Atoi(os.Args[3])
+		if err != nil {
+			log.Fatalf("invalid chunk size %q: %v", os.Args[3], err)
+		}
+	}
+
+	cfg, err := config.LoadConfig(configPath)
+	if err != nil {
+		log.Fatalf("load config: %v", err)
+	}
+
+	content, err := readPDF(pdfPath)
+	if err != nil {
+		log.Fatalf("read PDF: %v", err)
+	}
+	fmt.Printf("PDF text extracted: %d characters\n", len(content))
+
+	chunks, err := ragservice.ChunkText(content, chunkSize, ragservice.DefaultOverlapSize)
+	if err != nil {
+		log.Fatalf("chunk PDF: %v", err)
+	}
+	fmt.Printf("PDF chunked: %d chunks\n", len(chunks))
+
+	vectorStore := bootstrap.InitVectorStorage(
+		cfg,
+		cfg.Qdrant.Host,
+		cfg.Qdrant.PortgRPC,
+		cfg.Qdrant.Collection,
+	)
+	ragService := bootstrap.InitRAGService(cfg, vectorStore)
+
+	documentID := "test-" + strconv.Itoa(os.Getpid())
+	payload := ragservice.PayloadBook{
+		DocumentID: documentID,
+		BookName:   "Test PDF",
+		Author:     "Test Author",
+		Text:       content,
+	}
+
+	ctx := context.Background()
+	if err := ragService.Add(ctx, documentID, content, chunkSize, payload); err != nil {
+		log.Fatalf("add PDF to Qdrant: %v", err)
+	}
+
+	fmt.Printf("PDF added to Qdrant collection %q as document %q\n", cfg.Qdrant.Collection, documentID)
 }

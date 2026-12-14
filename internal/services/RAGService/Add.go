@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/google/generative-ai-go/genai"
 	"github.com/google/uuid"
 	"github.com/ledongthuc/pdf"
 	"github.com/pkg/errors"
+	"google.golang.org/genai"
 )
 
 const DefaultOverlapSize = 50
@@ -115,15 +115,28 @@ func (rag *RAGService) Add(ctx context.Context, id string, content string, chunk
 		return errors.Wrap(err, "Error occures while trying to chunk text")
 	}
 	for _, chunk := range chunks {
-		result, err := rag.EmbeddingModel.EmbedContent(
+		result, err := rag.EmbeddingClient.Models.EmbedContent(
 			ctx,
+			rag.EmbeddingModel,
 			genai.Text(chunk.Text),
+			&genai.EmbedContentConfig{
+				OutputDimensionality: &rag.EmbeddingDimension,
+			},
 		)
 		if err != nil {
 			return errors.Wrapf(err, "Couldn't create embedding for chunk, %d", chunk.ChunkIndex)
 		}
-		if result == nil || result.Embedding == nil {
+		if result == nil || len(result.Embeddings) == 0 || result.Embeddings[0] == nil {
 			return fmt.Errorf("embedding is nil for chunk %d", chunk.ChunkIndex)
+		}
+		vector := result.Embeddings[0].Values
+		if len(vector) != int(rag.EmbeddingDimension) {
+			return fmt.Errorf(
+				"embedding dimension mismatch for chunk %d: expected %d, got %d",
+				chunk.ChunkIndex,
+				rag.EmbeddingDimension,
+				len(vector),
+			)
 		}
 
 		chunkPayload := map[string]any{
@@ -139,7 +152,7 @@ func (rag *RAGService) Add(ctx context.Context, id string, content string, chunk
 		if err := rag.Storage.Upsert(
 			ctx,
 			pointID,
-			result.Embedding.Values,
+			vector,
 			chunkPayload,
 		); err != nil {
 			return fmt.Errorf("Couldn't save document vector, %w", err)
