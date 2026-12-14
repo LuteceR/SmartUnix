@@ -11,7 +11,7 @@ import (
 func InitVectorStorage(cfg *config.Config, host string, port int, collection string) *qdrantstorage.QdrantClient {
 	cl, err := qdrantstorage.InitClient(host, port)
 	if err != nil {
-		log.Panic(fmt.Sprintf("Error at initClient, %v", err))
+		log.Panicf(fmt.Sprintf("Error at initClient, %v", err))
 		panic(err)
 	}
 	if cfg.Qdrant.VectorSize <= 0 {
@@ -19,7 +19,7 @@ func InitVectorStorage(cfg *config.Config, host string, port int, collection str
 	}
 	err = cl.CreateCollection(collection, uint64(cfg.Qdrant.VectorSize))
 	if err != nil {
-		log.Panic(fmt.Sprintf("Error at creating collection, %v", err))
+		log.Panicf(fmt.Sprintf("Error at creating collection, %v", err))
 		panic(err)
 	}
 	return cl

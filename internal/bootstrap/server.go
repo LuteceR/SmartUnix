@@ -19,6 +19,8 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 )
 
+const gRPCServerPort = ":50067"
+
 func AppRun(ragAPI *rag_service_api.RagServiceAPI, addConsumer *addconsumergo.AddDocumentConsumer) {
 	go addConsumer.Consume(context.Background())
 	go func() {
@@ -33,7 +35,7 @@ func AppRun(ragAPI *rag_service_api.RagServiceAPI, addConsumer *addconsumergo.Ad
 }
 
 func runGRPCServer(api *server.RagServiceAPI) error {
-	lis, err := net.Listen("tcp", ":50051")
+	lis, err := net.Listen("tcp", gRPCServerPort)
 	if err != nil {
 		return err
 	}
@@ -41,7 +43,7 @@ func runGRPCServer(api *server.RagServiceAPI) error {
 	s := grpc.NewServer()
 	rag.RegisterRAGAssistanServiceServer(s, api)
 
-	slog.Info("gRPC-server server listening on :50051")
+	slog.Info("gRPC-server server listening on", "port", gRPCServerPort)
 	return s.Serve(lis)
 }
 
@@ -67,13 +69,13 @@ func runGatewayServer() error {
 	mux := runtime.NewServeMux()
 	opts := []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())}
 
-	err := rag.RegisterRAGAssistanServiceHandlerFromEndpoint(ctx, mux, ":50051", opts)
+	err := rag.RegisterRAGAssistanServiceHandlerFromEndpoint(ctx, mux, gRPCServerPort, opts)
 	if err != nil {
 		panic(err)
 	}
 
 	r.Mount("/", mux)
 
-	slog.Info("gRPC-Gateway server listening on :8080")
-	return http.ListenAndServe(":8080", r)
+	slog.Info("gRPC-Gateway server listening on :8082")
+	return http.ListenAndServe(":8082", r)
 }

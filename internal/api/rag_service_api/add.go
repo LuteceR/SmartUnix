@@ -29,7 +29,7 @@ func (s *RagServiceAPI) Add(stream pb.RAGAssistanService_AddServer) error {
 
 	log.Printf("receive an upload-document request for book %s by %s", req.GetMetadata().Title, req.GetMetadata().Author)
 
-	pdfPath := fmt.Sprintf("tmp/%s", req.GetMetadata().DocumentId)
+	pdfPath := fmt.Sprintf("tmp/%s.pdf", req.GetMetadata().DocumentId)
 	file, err := os.Create(pdfPath)
 	if err != nil {
 		return logError(status.Errorf(codes.Unknown, "connect create pdf file: %v", err))
@@ -61,5 +61,9 @@ func (s *RagServiceAPI) Add(stream pb.RAGAssistanService_AddServer) error {
 		return logError(status.Errorf(codes.Unknown, "cannot write pdf file: %v", err))
 	}
 
-	return nil
+	return stream.SendAndClose(&pb.AddResponse{
+		DocumentId: req.GetMetadata().DocumentId,
+		Completed:  true,
+		Message:    "PDF uploaded",
+	})
 }
