@@ -2,14 +2,19 @@ package main
 
 import (
 	"fmt"
-	"os"
 
+
+	"github.com/joho/godotenv"
 	"github.com/LuteceR/SmartUnix/config"
 	"github.com/LuteceR/SmartUnix/internal/bootstrap"
 )
 
 func main() {
-	cfg, err := config.LoadConfig(os.Getenv("configPath"))
+	if err := godotenv.Load(".env"); err != nil {
+		panic(fmt.Sprintf("error at reading env file, %v", err))
+	}
+
+	cfg, err := config.LoadConfig("config.yaml")
 	if err != nil {
 		panic(fmt.Sprintf("Error at reading config file, %v", err))
 	}
